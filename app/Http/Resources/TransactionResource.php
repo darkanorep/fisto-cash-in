@@ -132,6 +132,7 @@ class TransactionResource extends JsonResource
                 'id' => $this->user->id,
                 'employee_number' => $this->user->employee_id,
                 'name' => $this->user->getFullNameAttribute(),
+                'tag' => $this->user->tag,
             ],
             'slips' => SlipResource::collection($this->whenLoaded('slips')),
             'tag_number' => $this->tag_number,

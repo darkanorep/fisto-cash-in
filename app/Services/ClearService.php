@@ -6,11 +6,15 @@ use App\Models\Transaction;
 use App\Traits\ActivityLogTrait;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class ClearService
 {
     use ActivityLogTrait;
     protected $transaction;
+    private mixed $arcanaApiKey;
+    private mixed $arcanaUrl;
+
     public function __construct(
         Transaction $transaction,
         private readonly VoucherEntryService $voucherEntryService,
@@ -18,27 +22,9 @@ class ClearService
     )
     {
         $this->transaction = $transaction;
+        $this->arcanaApiKey = config('app.arcana_api_key');
+        $this->arcanaUrl = config('app.arcana_url');
     }
-
-//    public function processVoucherEntries(Transaction $transaction, array $accountTitles, string $status): \Illuminate\Support\Collection
-//    {
-//        $entries = $this->voucherEntryService->syncEntries(
-//            $transaction,
-//            $accountTitles,
-//            $status
-//        );
-//
-//        foreach ($entries as $accountTitle) {
-//            $this->logActivityOn(
-//                $transaction,
-//                'Transaction ' . ucfirst($status),
-//                [$accountTitle],
-//                $status . ':accountingEntries'
-//            );
-//        }
-//
-//        return $entries;
-//    }
 
     public function getTransactions($request) {
         $query = $this->transaction->with(['bank']);
@@ -105,6 +91,8 @@ class ClearService
 
         $transactionIds = $request->input('transaction_id'); // Now accepts array
         $dateCleared = $request->input('date_cleared');
+        $bankCodeClear = $request->input('bank_code_clear');
+        $bankClear = $request->input('bank_clear');
         $status = $request->input('status');
         $reason = $request->input('reason');
 
@@ -128,12 +116,25 @@ class ClearService
                 case 'clear':
                     $transaction->is_cleared = true;
                     $transaction->date_cleared = $dateCleared;
+                    $transaction->bank_code_clear = $bankCodeClear;
+                    $transaction->bank_clear = $bankClear;
+
+                    $transaction->date_filed = Carbon::now();
+
+                    if ($transaction->sync_id) {
+                        Http::withHeaders(['api-key' => $this->arcanaApiKey])->post(
+                            $this->arcanaUrl . 'file', [
+                            'paymentTransactionId' => $transaction->sync_id
+                        ]);
+                    }
                     break;
 
                 case 'return':
                     $transaction->reason = $reason;
                     $transaction->date_cleared = null;
                     $transaction->is_cleared = false;
+                    $transaction->bank_code_clear = null;
+                    $transaction->bank_clear = null;
                     break;
 
                 case 'void':
@@ -142,11 +143,18 @@ class ClearService
                     break;
             }
             $transaction->status = $status;
+
+            if ($transaction->date_cleared) {
+                $transaction->status = 'file';
+            }
+
             $transaction->save();
 
             $this->logActivityOn($transaction, 'Transaction ' . ucfirst($status), [
                 'status' => $status,
                 'date_cleared' => $transaction->date_cleared,
+                'bank_code_clear' => $transaction->bank_code_clear,
+                'bank_clear' => $transaction->bank_clear,
                 'reason' => $reason,
             ], 'clear:'.$status);
 

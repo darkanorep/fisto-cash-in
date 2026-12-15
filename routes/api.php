@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountTitleController;
+use App\Http\Controllers\ApproveController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BankController;
 use App\Http\Controllers\ChargesController;
@@ -93,6 +94,7 @@ Route::group(['middleware' => 'auth:sanctum'], function() {
         Route::get('customers', [CustomerController::class, 'index']);
         Route::get('charges', [ChargesController::class, 'index']);
         Route::get('account-titles', [AccountTitleController::class, 'index']);
+        Route::get('entries', [EntryController::class, 'index']);
     });
 
     //Transactions
@@ -106,6 +108,11 @@ Route::group(['middleware' => 'auth:sanctum'], function() {
     Route::get('tag-transactions', [TagController::class, 'index']);
     Route::post('tag-transaction', [TagController::class, 'action']);
     Route::get('tag-status-count', [TagController::class, 'statusCount']);
+
+    //Approval
+    Route::get('approve-transactions', [ApproveController::class, 'index']);
+    Route::post('approve-transaction', [ApproveController::class, 'action']);
+    Route::get('approve-status-count', [ApproveController::class, 'statusCount']);
 
     //Clearing
     Route::get('clear-transactions', [ClearController::class, 'index']);

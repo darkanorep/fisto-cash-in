@@ -6,6 +6,7 @@ use App\Events\ClearNotificationCount;
 use App\Events\RequestNotificationCount;
 use App\Exports\ActivityExport;
 use App\Models\Transaction;
+use App\Models\User;
 use App\Traits\ActivityLogTrait;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
@@ -136,6 +137,13 @@ class TagService
         foreach ($transactionIds as $index => $transactionId) {
             $transaction = $transactions->get($transactionId)
                 ?? $this->transaction->findOrFail($transactionId); // fallback safety net
+
+            $user = User::withTrashed()->find($transaction->user_id);
+            $series = $user->tag;
+
+            if ($series === null) {
+                throw new InvalidArgumentException("Requestor with ID of {$user->employee_id} has no tag series assigned.");
+            }
 
             switch ($status) {
 
@@ -282,6 +290,7 @@ class TagService
 
                 case 'return':
                     $transaction->is_tagged = false;
+                    $transaction->is_approved = false;
                     $transaction->reason = $reason;
                     $transaction->deposit_date = $transaction->deposit_date ?? null;
                     $transaction->bank_deposit = $transaction->bank_deposit ?? null;

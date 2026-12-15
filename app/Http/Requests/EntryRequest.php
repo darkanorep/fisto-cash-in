@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EntryRequest extends FormRequest
 {
@@ -21,9 +22,27 @@ class EntryRequest extends FormRequest
      */
     public function rules(): array
     {
+        $entry = $this->route('entry'); // Replace with your route parameter name
+        $entryId = $entry instanceof \App\Models\Entry
+            ? $entry->getKey()
+            : $entry;
+
+        $uniqueRule = Rule::unique('entries', 'mode_of_payment')
+            ->where(fn ($query) => $query->where('stage', $this->input('stage')));
+
+        if ($entryId !== null) {
+            $uniqueRule->ignore($entryId);
+        }
+
         return [
-            'payment_mode' => ['required', 'string', 'max:255'],
-            'account_titles' => ['required', 'array', 'min:1']
+            'stage' => ['required', 'string', 'max:255'],
+            'mode_of_payment' => [
+                'required',
+                'string',
+                'max:255',
+                $uniqueRule,
+            ],
+            'account_titles' => ['required', 'array', 'min:1'],
         ];
     }
 }

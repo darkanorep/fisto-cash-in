@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Events\UserLoggedIn;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthController extends Controller
 {
@@ -50,13 +52,22 @@ class AuthController extends Controller
         return response()->json(['message' => 'Invalid credentials'], 401);
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
-        $user = auth()->user();
-        $user->tokens()->delete();
-        $cookie = cookie()->forget('sanctum');
+        $user = $request->user();
+        $token = $user?->currentAccessToken();
 
-        return response()->json(['message' => 'Logged out successfully'])->withCookie($cookie);
+        if ($token instanceof PersonalAccessToken) {
+            // Revoke only this bearer token
+            $token->delete();
+        } elseif ($request->hasSession()) {
+            // Log out only this browser session
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
+
+        return response()->json(['message' => 'Logged out successfully']);
     }
 
     public function changePassword(Request $request) {

@@ -11,6 +11,22 @@ class EntryService
 {
     private Entry $entry;
 
+    const ACCOUNT_TITLE_FIELDS = [
+        'entry_type',
+        'source',
+        'amount_basis',
+        'account_title_id',
+        'code',
+        'title',
+        'account_type',
+        'account_group',
+        'sub_group',
+        'financial_statement',
+        'normal_balance',
+        'unit',
+        'allocation',
+    ];
+
     public function __construct(Entry $entry) {
         $this->entry = $entry;
     }
@@ -52,18 +68,7 @@ class EntryService
     {
         return DB::transaction(function () use ($data) {
             $accountTitles = collect(Arr::pull($data, 'account_titles'))
-                ->map(fn (array $row) => Arr::only($row, [
-                    'account_title_id',
-                    'code',
-                    'title',
-                    'account_type',
-                    'account_group',
-                    'sub_group',
-                    'financial_statement',
-                    'normal_balance',
-                    'unit',
-                    'allocation',
-                ]));
+                ->map(fn (array $row) => Arr::only($row, self::ACCOUNT_TITLE_FIELDS));
 
             $entry = $this->entry->create($data);
 
@@ -90,18 +95,7 @@ class EntryService
     {
         return DB::transaction(function () use ($entry, $data) {
             $accountTitles = collect(Arr::pull($data, 'account_titles'))
-                ->map(fn (array $row) => Arr::only($row, [
-                    'account_title_id',
-                    'code',
-                    'title',
-                    'account_type',
-                    'account_group',
-                    'sub_group',
-                    'financial_statement',
-                    'normal_balance',
-                    'unit',
-                    'allocation',
-                ]));
+                ->map(fn (array $row) => Arr::only($row, self::ACCOUNT_TITLE_FIELDS));
 
             $entry->update($data); // only 'description'
 

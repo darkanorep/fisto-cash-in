@@ -49,7 +49,8 @@ class UserRequest extends FormRequest
                 $this->isRequestorRole(),
                 'array',
             ],
-            'category' => ['nullable', 'array',]
+            'category' => ['nullable', 'array',],
+            'tag' => ['nullable', 'string', 'max:255'],
         ];
     }
 

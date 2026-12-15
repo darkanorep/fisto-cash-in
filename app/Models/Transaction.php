@@ -6,6 +6,7 @@ use App\Filters\TransactionFilter;
 use Essa\APIToolKit\Filters\Filterable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Arr;
 use Spatie\Activitylog\Models\Activity;
@@ -54,7 +55,7 @@ class Transaction extends Model
         return $this->hasMany(VoucherEntry::class, 'transaction_id');
     }
 
-    public function voucherEntriesFor(string $module): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function voucherEntriesFor(string $module): HasMany
     {
         return $this->voucherAccountEntries()->where('module', $module);
     }
