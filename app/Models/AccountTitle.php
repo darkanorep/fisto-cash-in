@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AccountTitle extends Model
 {
-    use HasFactory, SoftDeletes, Filterable;
+    use SoftDeletes, Filterable;
 
     protected string $default_filters = AccountTitleFilter::class;
 

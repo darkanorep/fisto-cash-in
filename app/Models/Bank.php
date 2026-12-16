@@ -20,17 +20,11 @@ class Bank extends Model
         'name',
         'account_number',
         'branch',
-        'tagging_account_title_id',
-        'deposit_account_title_id'
+        'account_title_id'
     ];
 
-    public function taggingAccountTitle(): BelongsTo
+    public function accountTitle(): BelongsTo
     {
-        return $this->belongsTo(AccountTitle::class, 'tagging_account_title_id');
-    }
-
-    public function depositAccountTitle(): BelongsTo
-    {
-        return $this->belongsTo(AccountTitle::class, 'deposit_account_title_id');
+        return $this->belongsTo(AccountTitle::class, 'account_title_id');
     }
 }

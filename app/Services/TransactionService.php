@@ -507,12 +507,14 @@ class TransactionService
                 DB::statement('TRUNCATE TABLE slips CASCADE');
                 DB::statement('TRUNCATE TABLE activity_log CASCADE');
                 DB::statement('TRUNCATE TABLE transactions CASCADE');
+                DB::statement('TRUNCATE TABLE voucher_entries CASCADE');
             } else {
                 // MySQL: Disable foreign key checks
                 DB::statement('SET FOREIGN_KEY_CHECKS=0');
                 DB::table('slips')->truncate();
                 DB::table('activity_log')->truncate();
                 $this->transaction->truncate();
+                DB::table('voucher_entries')->truncate();
                 DB::statement('SET FOREIGN_KEY_CHECKS=1');
             }
         } catch (\Illuminate\Database\QueryException $e) {

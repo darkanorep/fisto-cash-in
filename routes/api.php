@@ -101,7 +101,7 @@ Route::group(['middleware' => 'auth:sanctum'], function() {
     Route::post('transactions/return/{transaction}', [TransactionController::class, 'return']);
     Route::get('transactions/export', [TransactionController::class, 'export']);
     Route::delete('transactions/void/{transaction}', [TransactionController::class, 'void']);
-    Route::resource('transactions', TransactionController::class);
+    Route::resource('transactions', TransactionController::class)->only(['index', 'store', 'show', 'update']);
     Route::get('transactions-status-count', [TransactionController::class, 'statusCount']);
 
     //Tagging

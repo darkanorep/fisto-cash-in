@@ -30,7 +30,7 @@ class ApproveService
             switch ($filters['status']) {
                 case 'pending':
                     $query->where([
-                        'status' => 'tagged',
+                        'status' => 'tag',
                         'is_tagged' => true
                     ]);
 
@@ -119,7 +119,7 @@ class ApproveService
     public function statusCount() {
         return [
             'pending' => $this->transaction->where([
-                'status' => 'tagged',
+                'status' => 'tag',
                 'is_tagged' => true
             ])->count(),
         ];

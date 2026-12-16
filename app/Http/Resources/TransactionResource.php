@@ -162,6 +162,7 @@ class TransactionResource extends JsonResource
                         return $entries->map(function ($entry) {
                             return [
                                 'id' => $entry->id,
+                                'entry_type' => $entry->entry_type,
                                 'code' => $entry->code,
                                 'title' => $entry->title,
                                 'account_type' => $entry->account_type,

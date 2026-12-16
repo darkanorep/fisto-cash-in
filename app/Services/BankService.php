@@ -17,7 +17,7 @@ class BankService
     public function getBanks(Request $request)
     {
         $query = $this->bank
-            ->with(['taggingAccountTitle', 'depositAccountTitle'])
+            ->with(['accountTitle'])
             ->orderBy('updated_at', 'desc')->useFilters();
 
         if ($request->pagination === 'none') {
@@ -35,8 +35,7 @@ class BankService
     public function getBankById($id)
     {
         return $this->bank->with([
-            'taggingAccountTitle',
-            'depositAccountTitle'
+            'accountTitle'
         ])->find($id);
     }
 

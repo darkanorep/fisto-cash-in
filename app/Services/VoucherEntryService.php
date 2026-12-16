@@ -12,8 +12,8 @@ class VoucherEntryService
 {
     use ActivityLogTrait;
     private const FILLABLE_FIELDS = [
-        'code', 'title', 'account_type', 'account_group', 'sub_group',
-        'financial_statement', 'normal_balance', 'unit',
+        'entry_type', 'code', 'title', 'account_type', 'account_group',
+        'sub_group', 'financial_statement', 'normal_balance', 'unit',
         'company_code', 'company_name',
         'business_unit_code', 'business_unit_name',
         'department_code', 'department_name',
