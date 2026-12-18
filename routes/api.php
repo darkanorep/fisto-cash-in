@@ -82,10 +82,6 @@ Route::group(['middleware' => 'auth:sanctum'], function() {
             Route::patch('change-pass/{id_prefix_id_no}', [PendingUserController::class, 'changePassword']);
             Route::patch('reset/{id_prefix_id_no}', [PendingUserController::class, 'resetPassword']);
         });
-
-        Route::patch('settings/{id}/toggle', [SettingController::class, 'toggle']);
-        Route::resource('settings', SettingController::class);
-
     });
 
     //Dropdown
@@ -136,6 +132,10 @@ Route::group(['middleware' => 'auth:sanctum'], function() {
     //Change Password
     Route::post('change-password', [AuthController::class, 'changePassword']);
     //Logout
+
+    Route::patch('settings/{id}/toggle', [SettingController::class, 'toggle']);
+    Route::resource('settings', SettingController::class)->only(['index', 'update']);
+
     Route::post('logout', [AuthController::class, 'logout']);
 });
 

@@ -91,8 +91,6 @@ class ClearService
 
         $transactionIds = $request->input('transaction_id'); // Now accepts array
         $dateCleared = $request->input('date_cleared');
-        $bankCodeClear = $request->input('bank_code_clear');
-        $bankClear = $request->input('bank_clear');
         $status = $request->input('status');
         $reason = $request->input('reason');
 
@@ -116,8 +114,6 @@ class ClearService
                 case 'clear':
                     $transaction->is_cleared = true;
                     $transaction->date_cleared = $dateCleared;
-                    $transaction->bank_code_clear = $bankCodeClear;
-                    $transaction->bank_clear = $bankClear;
 
                     $transaction->date_filed = Carbon::now();
 

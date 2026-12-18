@@ -27,7 +27,11 @@ class BankRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'branch' => ['required', 'string', 'max:255'],
             'account_number' => ['required', 'max:255'],
-            'account_title_id' => ['nullable', 'exists:account_titles,id']
+            'account_title_id' => [
+                'nullable',
+                'exists:account_titles,id',
+                Rule::unique('banks', 'account_title_id')->ignore($this->bank),
+            ],
         ];
     }
 }

@@ -185,6 +185,10 @@ class TransactionResource extends JsonResource
                                 'location_code' => $entry->location_code,
                                 'location_name' => $entry->location_name,
                                 'amount' => (float) $entry->amount,
+                                'deposit_slip_number' => $entry->deposit_slip_number,
+                                'date_cleared' => $entry->date_cleared
+                                    ? Carbon::parse($entry->date_cleared)->format('Y-m-d H:i:s')
+                                    : null,
                             ];
                         });
                     });

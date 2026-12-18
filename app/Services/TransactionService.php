@@ -221,7 +221,7 @@ class TransactionService
      * filter, which let any authenticated user fetch any transaction by id
      * (IDOR). Fixed here.
      */
-    public function getTransactionById(int|string $id): \Illuminate\Database\Eloquent\Builder|array|Collection|\Illuminate\Database\Eloquent\Model
+    public function getTransactionById(int|string $id)
     {
         return $this->transaction->query()
             ->with(['slips', 'bank', 'customer', 'voucherAccountEntries'])
