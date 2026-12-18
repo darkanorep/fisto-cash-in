@@ -12,7 +12,8 @@ class VoucherEntryService
 {
     use ActivityLogTrait;
     private const FILLABLE_FIELDS = [
-        'entry_type', 'code', 'title', 'account_type', 'account_group',
+        'account_title_id', 'entry_type', 'code',
+        'title', 'account_type', 'account_group',
         'sub_group', 'financial_statement', 'normal_balance', 'unit',
         'company_code', 'company_name',
         'business_unit_code', 'business_unit_name',
@@ -20,7 +21,10 @@ class VoucherEntryService
         'unit_code', 'unit_name',
         'sub_unit_code', 'sub_unit_name',
         'location_code', 'location_name',
-        'amount', 'charge_name'
+        'amount', 'charge_name',
+        'deposit_slip_number',
+        'bank_id',
+        'date_cleared'
     ];
     protected array $splittableAmountFields = ['amount'];
 

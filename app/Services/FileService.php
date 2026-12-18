@@ -54,7 +54,8 @@ class FileService
         // Then apply additional conditions based on specific status values
         if (isset($filters['status'])) {
             switch ($filters['status']) {
-                case 'pending':
+                case 'file':
+//                case 'pending':
                     $query->where(function ($query) {
                         $query->where('status', 'clear')
                             ->orWhere(function ($query) {
@@ -63,21 +64,21 @@ class FileService
                             });
                     });
                     break;
-                case 'receive':
-                    $query->where(function ($query) {
-                        $query->where([
-                            'is_cleared' => true,
-                            'status' => 'receive'
-                        ])->orWhere(function ($query) {
-                            $query->where([
-                                'status' => 'receive',
-                                'is_tagged' => false,
-                                'is_cleared' => false,
-                                'is_submitted' => true,
-                            ])->whereNull('tag_number')->whereNotIn('mode_of_payment', Transaction::modeOfPaymentOptions);
-                        });
-                    });
-                    break;
+//                case 'receive':
+//                    $query->where(function ($query) {
+//                        $query->where([
+//                            'is_cleared' => true,
+//                            'status' => 'receive'
+//                        ])->orWhere(function ($query) {
+//                            $query->where([
+//                                'status' => 'receive',
+//                                'is_tagged' => false,
+//                                'is_cleared' => false,
+//                                'is_submitted' => true,
+//                            ])->whereNull('tag_number')->whereNotIn('mode_of_payment', Transaction::modeOfPaymentOptions);
+//                        });
+//                    });
+//                    break;
                 default:
                     $query->status($filters['status']);
                     break;

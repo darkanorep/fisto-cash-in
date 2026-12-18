@@ -31,7 +31,7 @@ class FileController extends Controller
         });
 
         return $transactions->isNotEmpty() && $collection->isNotEmpty()
-            ? $this->responseSuccess('Transactions fetched successfully', $transactions)
+            ? $transactions
             : $this->responseNotFound('No transactions found.');
     }
 
